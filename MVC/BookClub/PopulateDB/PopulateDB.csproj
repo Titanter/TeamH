@@ -94,19 +94,23 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="BookClubDB.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>BookClubDB.Context.cs</LastGenOutput>
       <DependentUpon>BookClubDB.edmx</DependentUpon>
+      <LastGenOutput>BookClubDB.Context.cs</LastGenOutput>
     </Content>
     <Content Include="BookClubDB.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>BookClubDB.edmx</DependentUpon>
       <LastGenOutput>BookClubDB.cs</LastGenOutput>
     </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+    <Content Include="books.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ratings.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

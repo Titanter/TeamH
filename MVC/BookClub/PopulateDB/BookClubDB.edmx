@@ -184,7 +184,7 @@ warning 6002: The table/view 'BookClub.dbo.AuthorBook' does not have a primary k
           <End Role="Author" Type="Self.Author" Multiplicity="*" />
           <End Role="Book" Type="Self.Book" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="BookClubEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="BookClubEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Authors" EntityType="Self.Author" />
           <EntitySet Name="Books" EntityType="Self.Book" />
           <EntitySet Name="Reviews" EntityType="Self.Review" />
@@ -203,7 +203,7 @@ warning 6002: The table/view 'BookClub.dbo.AuthorBook' does not have a primary k
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="BookClubModelStoreContainer" CdmEntityContainer="BookClubEntities">
+        <EntityContainerMapping StorageEntityContainer="BookClubModelStoreContainer" CdmEntityContainer="BookClubEntities1">
           <EntitySetMapping Name="Authors">
             <EntityTypeMapping TypeName="BookClubModel.Author">
               <MappingFragment StoreEntitySet="Author">
