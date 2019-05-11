@@ -53,43 +53,43 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Author.cs">
-      <DependentUpon>BookClubDB.tt</DependentUpon>
+      <DependentUpon>BookClub.tt</DependentUpon>
     </Compile>
     <Compile Include="Book.cs">
-      <DependentUpon>BookClubDB.tt</DependentUpon>
+      <DependentUpon>BookClub.tt</DependentUpon>
     </Compile>
-    <Compile Include="BookClubDB.Context.cs">
+    <Compile Include="BookClub.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BookClubDB.Context.tt</DependentUpon>
+      <DependentUpon>BookClub.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="BookClubDB.cs">
+    <Compile Include="BookClub.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BookClubDB.tt</DependentUpon>
+      <DependentUpon>BookClub.tt</DependentUpon>
     </Compile>
-    <Compile Include="BookClubDB.Designer.cs">
+    <Compile Include="BookClub.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>BookClubDB.edmx</DependentUpon>
+      <DependentUpon>BookClub.edmx</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Review.cs">
-      <DependentUpon>BookClubDB.tt</DependentUpon>
+      <DependentUpon>BookClub.tt</DependentUpon>
     </Compile>
     <Compile Include="User.cs">
-      <DependentUpon>BookClubDB.tt</DependentUpon>
+      <DependentUpon>BookClub.tt</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-    <EntityDeploy Include="BookClubDB.edmx">
+    <EntityDeploy Include="BookClub.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>BookClubDB.Designer.cs</LastGenOutput>
+      <LastGenOutput>BookClub.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="BookClubDB.edmx.diagram">
-      <DependentUpon>BookClubDB.edmx</DependentUpon>
+    <None Include="BookClub.edmx.diagram">
+      <DependentUpon>BookClub.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
   </ItemGroup>
@@ -97,20 +97,22 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BookClubDB.Context.tt">
+    <Content Include="BookClub.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BookClubDB.edmx</DependentUpon>
-      <LastGenOutput>BookClubDB.Context.cs</LastGenOutput>
+      <DependentUpon>BookClub.edmx</DependentUpon>
+      <LastGenOutput>BookClub.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="BookClubDB.tt">
+    <Content Include="BookClub.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BookClubDB.edmx</DependentUpon>
-      <LastGenOutput>BookClubDB.cs</LastGenOutput>
+      <DependentUpon>BookClub.edmx</DependentUpon>
+      <LastGenOutput>BookClub.cs</LastGenOutput>
     </Content>
     <Content Include="books.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="ratings.xml" />
+    <Content Include="ratings.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
