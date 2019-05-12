@@ -18,9 +18,8 @@ namespace PopulateDB
                                            {
                                                LastName = author.Attribute("lastName")?.Value,
                                                FirstName = (author.Attribute("firstName")?.Value)
-                                           });
-            //Tolkien is there twice, need to fix
-            //authors = authors.GroupBy(x => new { x.AuthorId, x.LastName, x.FirstName }).First();
+                                           }).GroupBy(x => new { x.FirstName, x.LastName }).Select(x => x.First());
+            
             List<Book> books = new List<Book>();
             var bookInfo = from book in booksXml.Descendants("book")
                            select new
@@ -31,6 +30,7 @@ namespace PopulateDB
                                LastName = book.Descendants("author").First().Attribute("lastName")?.Value,
                                FirstName = book.Descendants("author").First().Attribute("firstName")?.Value
                            };
+            
 
 
             foreach (var b in bookInfo)
@@ -42,24 +42,21 @@ namespace PopulateDB
                     Genre = b.Genre
                 };
                 books.Add(book);
-                Author auth = authors.Where(a => a.FirstName == b.FirstName && a.LastName == b.LastName).First();
+                Author auth = (authors.Where(a => a.FirstName == b.FirstName && a.LastName == b.LastName)).First();
+                
                 auth.Books.Add(book);
-                Console.WriteLine(auth.Books.Count());
             }
+                      
 
-            foreach(Author r in authors)
-            {
-                Console.WriteLine(r.FirstName + ' ' + r.Books.Count());
-            }
             List<User> users = (from user in ratingsXml.Descendants("user")
-                                      select new User()
-                                      {
-                                          UserName = user.Attribute("userId").Value,
-                                          Password = user.Attribute("userId").Value,
-                                          FirstName = user.Attribute("userId").Value,
-                                          Country = "CAN",
-                                          LastName = user.Attribute("lastName").Value
-                                      }).ToList();
+                                select new User()
+                                {
+                                    UserName = user.Attribute("userId").Value,
+                                    Password = user.Attribute("userId").Value,
+                                    FirstName = user.Attribute("userId").Value,
+                                    Country = "CAN",
+                                    LastName = user.Attribute("lastName").Value
+                                }).ToList();
             IEnumerable<Review> reviews = from review in ratingsXml.Descendants("user").Descendants("review")
                                           select new Review()
                                           {
@@ -67,10 +64,10 @@ namespace PopulateDB
                                               BookId = Int32.Parse(review.Attribute("bookId").Value),
                                               Rating = Int32.Parse(review.Attribute("rating").Value),
                                           };
- 
 
-            
-            using( BookClubEntities1 db = new BookClubEntities1())
+
+
+            using (BookClubEntities1 db = new BookClubEntities1())
             {
                 db.Database.Connection.Open();
                 db.Database.ExecuteSqlCommand("DELETE FROM [Author]");
