@@ -10,7 +10,6 @@ namespace BookClub.Controllers
     public class HomeController : Controller
     {
         private static string oldSortType = "none";
-        private static int sortMode = 0;
 
         private const int resultsPerPage = 10;
         // GET: Home
@@ -26,18 +25,12 @@ namespace BookClub.Controllers
             }
         }
 
-        public ActionResult BrowseBook(String sorttype, int page)
+        public ActionResult BrowseBook(String sortType = "title", int sortMode = 0, int page = 0)
         {
-            if (page == null)
-            {
-                return RedirectToActionPermanent("BrowseBook", new { sorttype, page = 0 });
-            }
-            else if (sorttype == null)
-            {
-                return RedirectToActionPermanent("BrowseBook", new { sorttype = "title_asc", page });
-            }
+            ViewBag.page = page;
+            ViewBag.sortType = sortType;
 
-            if (oldSortType.Equals(sorttype.Split('_')[0]))
+            if (oldSortType.Equals(sortType))
             {
                 sortMode = (sortMode + 1) % 2;
             }
@@ -45,31 +38,29 @@ namespace BookClub.Controllers
             {
                 sortMode = 0;
             }
-            oldSortType = sorttype.Split('_')[0];
-            ViewBag.SortMode = sortMode;
-            //ViewBag.Test = oldSortType.Equals(sorttype.Split('_')[0]);
+            oldSortType = sortType;
+            ViewBag.sortMode = sortMode;
 
 
             IEnumerable<Book> books;
             using (BookClubEntities context = new BookClubEntities())
             {
-                switch (sorttype)
+                switch (sortType)
                 {
-                    case "title_desc":
-                        books = (from book in context.Books select book).OrderByDescending(b => b.Title);
-                        break;
-                    case "title_asc":
+                    case "title":
                         books = (from book in context.Books select book).OrderBy(b => b.Title);
                         break;
-                    case "rating_desc":
-                        books = (from book in context.Books select book).OrderByDescending(b => (from review in b.Reviews select review.Rating).Average());
-                        break;
-                    case "rating_asc":
-                        books = (from book in context.Books select book).OrderBy(b => (from review in b.Reviews select review.Rating).Average());
+                    case "rating":
+                        books = (from book in context.Books select book).OrderBy(b => (from review in b.Reviews select (int?)review.Rating).Average() ?? 0);
                         break;
                     default:
-                        goto case ("title_asc");
+                        goto case ("title");
                 }
+                if(sortMode == 0)
+                {
+                    books = books.Reverse();
+                }
+
                 ViewBag.TotalEntries = books.Count();
                 books = books.Skip(page * resultsPerPage).Take(resultsPerPage);
 
@@ -77,6 +68,7 @@ namespace BookClub.Controllers
                 {
                     b.Reviews = b.Reviews.ToList();
                 }
+
                 return View(books.ToList());
             }
         }
