@@ -28,5 +28,34 @@ namespace BookClub.Models
 
         }
     }
-    
+
+
+    //add specifics?
+    public partial class Author
+    {
+        internal sealed class AuthorMetadata
+        {
+            [Required]
+            public string LastName { get; set; }
+            [Required]
+            public string FirstName { get; set; }
+
+        }
+    }
+
+    //add specifics?
+    public partial class Book
+    {
+        internal sealed class BookMetadata
+        {
+            [Required]
+            public string Title { get; set; }
+            [Required]
+            public string Description { get; set; }
+            [Required]
+            public string Genre { get; set; }
+
+        }
+    }
+
 }
