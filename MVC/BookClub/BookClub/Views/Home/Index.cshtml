@@ -1,0 +1,17 @@
+﻿@using BookClub.Models
+@model IEnumerable<Book>
+@{
+    ViewBag.Title = "Index";
+}
+
+<table class="table">
+
+    @foreach (Book b in Model)
+    {
+        <tr>
+            <td>@b.Title</td>
+        </tr>
+    }
+</table>
+
+
