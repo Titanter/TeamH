@@ -142,6 +142,7 @@
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AuthController.cs" />
+    <Compile Include="Controllers\DBController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -187,6 +188,11 @@
     <Content Include="Scripts\jquery-1.10.2.min.map" />
     <Content Include="Views\Home\BrowseBook.cshtml" />
     <Content Include="Views\Auth\Login.cshtml" />
+    <Content Include="Views\DB\BookInfo.cshtml" />
+    <Content Include="Views\DB\AuthorInfo.cshtml" />
+    <Content Include="Views\Auth\Register.cshtml" />
+    <Content Include="Views\DB\AddBook.cshtml" />
+    <Content Include="Views\DB\AddAuthor.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
