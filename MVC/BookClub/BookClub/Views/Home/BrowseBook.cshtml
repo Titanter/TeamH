@@ -1,0 +1,48 @@
+﻿@using BookClub.Models
+@model IEnumerable<Book>
+@{
+    ViewBag.Title = "Browse Book";
+}
+@if (Int32.Parse(Request.Params["page"]) == 0)
+{
+    <input type="button" value="Previous" class="button" />
+}
+else
+{
+    <a href='@Url.Action("BrowseBook", new { page = Math.Max(0, Int32.Parse(Request.Params["page"])-1), sortType = Request.Params["sortType"] })'>
+        <input type="button" value="Previous" class="button" />
+    </a>
+}
+@if (Int32.Parse(Request.Params["page"]) == (ViewBag.TotalEntries/ 10))
+{
+    <input type="button" value="NextTest" class="button" />
+}
+else
+{
+    <a href='@Url.Action("BrowseBook", new { page = Math.Min((ViewBag.TotalEntries/ 10), Int32.Parse(Request.Params["page"]) + 1), sortType = Request.Params["sortType"] })'>
+        <input type="button" value="Next" class="button" />
+    </a>
+}
+<table class="table">
+    <tr>
+        <td>
+            @Html.ActionLink("Title", "BrowseBook", new { sortType = "title_" + (ViewBag.SortMode == 0 ? "asc" : "desc") })
+        </td>
+        <td>
+            @Html.ActionLink("Score", "BrowseBook", new { sortType = "rating_" + (ViewBag.SortMode == 0 ? "asc" : "desc") })
+        </td>
+    </tr>
+    @foreach (Book b in Model)
+    {
+        <tr>
+
+            @{
+                var reviews = (from review in b.Reviews select review.Rating).ToList();
+            }
+            <td>@b.Title</td>
+            <td>@(reviews.Count() > 0 ? Math.Round(reviews.Average(), 2) : 0)</td>
+        </tr>
+    }
+</table>
+
+
