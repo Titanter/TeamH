@@ -36,5 +36,13 @@ namespace BookClub.Controllers
                 return View(author);
             }
         }
+        public ActionResult AddBook()
+        {
+            return View();
+        }
+        public ActionResult AddAuthor()
+        {
+            return View();
+        }
     }
 }

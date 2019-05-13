@@ -190,6 +190,9 @@
     <Content Include="Views\Auth\Login.cshtml" />
     <Content Include="Views\DB\BookInfo.cshtml" />
     <Content Include="Views\DB\AuthorInfo.cshtml" />
+    <Content Include="Views\Auth\Register.cshtml" />
+    <Content Include="Views\DB\AddBook.cshtml" />
+    <Content Include="Views\DB\AddAuthor.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
