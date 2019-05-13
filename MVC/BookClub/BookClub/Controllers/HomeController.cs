@@ -51,7 +51,7 @@ namespace BookClub.Controllers
                         books = (from book in context.Books select book).OrderBy(b => b.Title);
                         break;
                     case "rating":
-                        books = (from book in context.Books select book).OrderBy(b => (from review in b.Reviews select review.Rating).Average());
+                        books = (from book in context.Books select book).OrderBy(b => (from review in b.Reviews select (int?)review.Rating).Average() ?? 0);
                         break;
                     default:
                         goto case ("title");
