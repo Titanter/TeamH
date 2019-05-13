@@ -36,12 +36,34 @@ namespace BookClub.Controllers
                 return View(author);
             }
         }
-        public ActionResult AddBook()
+        public ActionResult AddBook(Book book)
         {
-            return View();
+
+
+
+                return View();
         }
-        public ActionResult AddAuthor()
+        public ActionResult AddAuthor(Author author)
         {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                bool match = false;
+
+                foreach (Author entry in context)
+                {
+                    if (entry.Attribute("lastName")?.Value == author.Attribute("lastName")?.Value && entry.Attribute("firstName")?.Value == author.Attribute("firstName")?.Value)
+                    {
+                        match = true;
+                    }
+                }
+
+                if(match == false)
+                {
+                    context.Authors.Add(author);
+                }
+
+            }
+
             return View();
         }
     }
