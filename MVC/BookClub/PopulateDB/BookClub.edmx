@@ -79,6 +79,20 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="Review_to_book">
+          <End Role="Book" Type="Self.Book" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Book">
+              <PropertyRef Name="BookId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="BookId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="Review_to_user">
           <End Role="User" Type="Self.User" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -107,6 +121,10 @@
             <End Role="Book" EntitySet="Book" />
             <End Role="AuthorBook" EntitySet="AuthorBook" />
           </AssociationSet>
+          <AssociationSet Name="Review_to_book" Association="Self.Review_to_book">
+            <End Role="Book" EntitySet="Book" />
+            <End Role="Review" EntitySet="Review" />
+          </AssociationSet>
           <AssociationSet Name="Review_to_user" Association="Self.Review_to_user">
             <End Role="User" EntitySet="User" />
             <End Role="Review" EntitySet="Review" />
@@ -134,6 +152,7 @@
           <Property Name="Title" Type="String" MaxLength="40" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Genre" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Reviews" Relationship="Self.Review_to_book" FromRole="Book" ToRole="Review" />
           <NavigationProperty Name="Authors" Relationship="Self.AuthorBook" FromRole="Book" ToRole="Author" />
         </EntityType>
         <EntityType Name="Review">
@@ -145,6 +164,7 @@
           <Property Name="Username" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Rating" Type="Int32" Nullable="false" />
           <Property Name="Content" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Book" Relationship="Self.Review_to_book" FromRole="Review" ToRole="Book" />
           <NavigationProperty Name="User" Relationship="Self.Review_to_user" FromRole="Review" ToRole="User" />
         </EntityType>
         <EntityType Name="User">
@@ -159,6 +179,20 @@
           <Property Name="Country" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="Reviews" Relationship="Self.Review_to_user" FromRole="User" ToRole="Review" />
         </EntityType>
+        <Association Name="Review_to_book">
+          <End Role="Book" Type="Self.Book" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Book">
+              <PropertyRef Name="BookId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="BookId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="Review_to_user">
           <End Role="User" Type="Self.User" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -177,11 +211,15 @@
           <End Role="Author" Type="Self.Author" Multiplicity="*" />
           <End Role="Book" Type="Self.Book" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="BookClubEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="BookClubEntities2" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Authors" EntityType="Self.Author" />
           <EntitySet Name="Books" EntityType="Self.Book" />
           <EntitySet Name="Reviews" EntityType="Self.Review" />
           <EntitySet Name="Users" EntityType="Self.User" />
+          <AssociationSet Name="Review_to_book" Association="Self.Review_to_book">
+            <End Role="Book" EntitySet="Books" />
+            <End Role="Review" EntitySet="Reviews" />
+          </AssociationSet>
           <AssociationSet Name="Review_to_user" Association="Self.Review_to_user">
             <End Role="User" EntitySet="Users" />
             <End Role="Review" EntitySet="Reviews" />
@@ -196,7 +234,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="BookClubModelStoreContainer" CdmEntityContainer="BookClubEntities1">
+        <EntityContainerMapping StorageEntityContainer="BookClubModelStoreContainer" CdmEntityContainer="BookClubEntities2">
           <EntitySetMapping Name="Authors">
             <EntityTypeMapping TypeName="BookClubModel.Author">
               <MappingFragment StoreEntitySet="Author">

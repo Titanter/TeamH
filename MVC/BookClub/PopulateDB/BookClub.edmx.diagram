@@ -4,11 +4,12 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2d01791392ab4ff886ae637657b8c3c9" Name="Diagram1">
-        <EntityTypeShape EntityType="BookClubModel.Author" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
-        <EntityTypeShape EntityType="BookClubModel.Book" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="BookClubModel.Review" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="BookClubModel.User" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+      <Diagram DiagramId="ff8b3af6b9cc40b980c498c28aa7baad" Name="Diagram1">
+        <EntityTypeShape EntityType="BookClubModel.Author" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookClubModel.Book" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookClubModel.Review" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookClubModel.User" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <AssociationConnector Association="BookClubModel.Review_to_book" ManuallyRouted="false" />
         <AssociationConnector Association="BookClubModel.Review_to_user" ManuallyRouted="false" />
         <AssociationConnector Association="BookClubModel.AuthorBook" ManuallyRouted="false" />
       </Diagram>
