@@ -36,12 +36,82 @@ namespace BookClub.Controllers
                 return View(author);
             }
         }
+        
         public ActionResult AddBook()
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                IEnumerable<String> authors = (from author in context.Authors
+                                         select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult AddBook(Book b)
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                IEnumerable<String> authors = (from author in context.Authors
+                                               select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+
+                Book book = new Book()
+                {
+                    Title = b.Title,
+                    Description = b.Description,
+                    Genre = b.Genre,
+                    Authors = b.Authors
+
+                };
+
+                //add author validation
+                ViewBag.Test = b.Authors.Count();
+                context.Books.Add(book);
+                context.SaveChanges();
+
+            }
+            return View();
+        }
+
+        public ActionResult AddAuthor()
         {
             return View();
         }
-        public ActionResult AddAuthor()
+
+        [HttpPost]
+        public ActionResult AddAuthor(Author a)
         {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                Author author = new Author()
+                {
+                    LastName = a.LastName,
+                    FirstName = a.FirstName
+                };
+
+                bool match = false;
+
+                foreach(Author aut in context.Authors)
+                {
+                    if (aut.Equals(author))
+                    {
+                        match = true;
+                    }
+                }
+
+                if(match == false)
+                {
+                    context.Authors.Add(author);
+                    context.SaveChanges();
+                }
+                else
+                {
+                    
+                }
+
+            }
             return View();
         }
     }
