@@ -36,22 +36,38 @@ namespace BookClub.Controllers
                 return View(author);
             }
         }
-
-
-        public ActionResult AddBook(string title, string desc, string genre)
+        
+        public ActionResult AddBook()
         {
             using (BookClubEntities context = new BookClubEntities())
             {
+                IEnumerable<String> authors = (from author in context.Authors
+                                         select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult AddBook(Book b)
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                IEnumerable<String> authors = (from author in context.Authors
+                                               select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+
                 Book book = new Book()
                 {
-                    BookId = 0, //find way to add new id
-                    Title = title,
-                    Description = desc,
-                    Genre =  genre
+                    Title = b.Title,
+                    Description = b.Description,
+                    Genre = b.Genre,
+                    Authors = b.Authors
+
                 };
 
                 //add author validation
-
+                ViewBag.Test = b.Authors.Count();
                 context.Books.Add(book);
                 context.SaveChanges();
 
@@ -59,22 +75,41 @@ namespace BookClub.Controllers
             return View();
         }
 
-        //[HttpPost]?
-        public ActionResult AddAuthor(string LastName, string FirstName)
+        public ActionResult AddAuthor()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult AddAuthor(Author a)
         {
             using (BookClubEntities context = new BookClubEntities())
             {
                 Author author = new Author()
                 {
-                    AuthorId = 0, //find way to add new id
-                    LastName = LastName,
-                    FirstName = FirstName
+                    LastName = a.LastName,
+                    FirstName = a.FirstName
                 };
 
-                //add validation
+                bool match = false;
 
-                context.Authors.Add(author);
-                context.SaveChanges();
+                foreach(Author aut in context.Authors)
+                {
+                    if (aut.Equals(author))
+                    {
+                        match = true;
+                    }
+                }
+
+                if(match == false)
+                {
+                    context.Authors.Add(author);
+                    context.SaveChanges();
+                }
+                else
+                {
+                    
+                }
 
             }
             return View();

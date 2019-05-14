@@ -1,29 +1,35 @@
 ﻿@using BookClub.Models
-@model Author
+@model Book
 @{
     ViewBag.Title = "AddBook";
 }
-
+@ViewBag.Test
 <h2>AddBook</h2>
-@Html.Label("Title:")
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
 
-<br />
+    @Html.Label("Title: ")
+    <br />
+    @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Description: ")
+    <br />
+    @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Genre: ")
+    <br />
+    @Html.EditorFor(model => model.Genre, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Authors: ")
+    <br />
+    @Html.DropDownListFor(model => model.Authors, new SelectList(ViewBag.authors), "Select author 1: ")
+    <br />
+    @Html.DropDownListFor(model => model.Authors, new SelectList(ViewBag.authors), "Select author 2: ")
+    <br />
+    @Html.ValidationMessageFor(model => model, "", new { @class = "text-danger" })
+    <br />
 
-@Html.Label("Description:")
-
-<br />
-
-@Html.Label("Genre:")
-
-<br />
-
-@Html.Label("Author:")
-
-Form???
-
-<br />
-
-???
-
-<input type="submit" value="Search" />
+    <input type="submit" value="Register" />
+}
 
