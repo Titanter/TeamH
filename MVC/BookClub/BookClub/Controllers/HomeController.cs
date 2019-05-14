@@ -20,7 +20,11 @@ namespace BookClub.Controllers
             {
                 booksByRatingDesc = (from book in context.Books
                                      select book)
-                                    .OrderBy(b => (from review in b.Reviews select review.Rating).Average());
+                                    .OrderByDescending(b => (from review in b.Reviews select (int?)review.Rating).Average() ?? 0);
+                foreach (Book b in booksByRatingDesc)
+                {
+                    b.Reviews = b.Reviews.ToList();
+                }
                 return View(booksByRatingDesc.ToList());
             }
         }

@@ -28,6 +28,37 @@ namespace BookClub.Models
 
         }
     }
+
     
+    [Table("Author")]
+    [MetadataType(typeof(AuthorMetadata))]
+    public partial class Author
+    {
+        internal sealed class AuthorMetadata
+        {
+            [Required]
+            public string LastName { get; set; }
+            [Required]
+            public string FirstName { get; set; }
+
+        }
+    }
+
+
+    [Table("Book")]
+    [MetadataType(typeof(BookMetadata))]
+    public partial class Book
+    {
+        internal sealed class BookMetadata
+        {
+            [Required]
+            public string Title { get; set; }
+            [Required]
+            public string Description { get; set; }
+            [Required]
+            public string Genre { get; set; }
+
+        }
+    }
 
 }

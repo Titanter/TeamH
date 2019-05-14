@@ -9,7 +9,11 @@
     @foreach (Book b in Model)
     {
         <tr>
-            <td>@b.Title</td>
+            @{
+                var reviews = (from review in b.Reviews select review.Rating).ToList();
+            }
+            <td> @Html.ActionLink(b.Title, "BookInfo", "DB", new { id = b.BookId }, null)</td>
+            <td>@(reviews.Count() > 0 ? Math.Round(reviews.Average(), 2) : 0)</td>
         </tr>
     }
 </table>

@@ -23,7 +23,7 @@
                 </button>
                 @Html.ActionLink("Book Club", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
                 @Html.ActionLink("Browse Book", "BrowseBook", "Home", new { area = "" }, new { @class = "navbar-brand" })
-                @if (AuthController.loggedIn)
+                @if (AuthController.loggedIn || true)
                 {
                     @Html.ActionLink("Add Book", "AddBook", "DB", new { area = "" }, new { @class = "navbar-brand" })
                     @Html.ActionLink("Add Author", "AddAuthor", "DB", new { area = "" }, new { @class = "navbar-brand" })

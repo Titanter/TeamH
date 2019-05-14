@@ -36,12 +36,91 @@ namespace BookClub.Controllers
                 return View(author);
             }
         }
+        
         public ActionResult AddBook()
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                IEnumerable<String> authors = (from author in context.Authors
+                                         select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+                IEnumerable<int> authorIds = (from author in context.Authors
+                                              select author.AuthorId).ToList();
+                ViewBag.authorIds = authorIds;
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult AddBook(Book b)
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                IEnumerable<String> authors = (from author in context.Authors
+                                               select author.FirstName + " " + author.LastName).ToList();
+                ViewBag.authors = authors;
+                IEnumerable<int> authorIds = (from author in context.Authors
+                                             select author.AuthorId).ToList();
+                ViewBag.authorIds = authorIds;
+                IEnumerable<String> ids = this.Request.Form["Authors"].Split(',');
+                List<Author> bookAuthors = (from author in context.Authors
+                                                 where ids.Contains(author.AuthorId.ToString())
+                                           select author).ToList();
+                Book book = new Book()
+                {
+                    Title = b.Title,
+                    Description = b.Description,
+                    Genre = b.Genre,
+                    Authors = bookAuthors
+
+                };
+                
+                //add author validation
+               //ViewBag.Test = this.Request.Form["Authors"]+" t"+bookAuthors.Count()+"test"+authorIds.ElementAt(0);
+                context.Books.Add(book);
+                context.SaveChanges();
+
+            }
+            return View();
+        }
+
+        public ActionResult AddAuthor()
         {
             return View();
         }
-        public ActionResult AddAuthor()
+
+        [HttpPost]
+        public ActionResult AddAuthor(Author a)
         {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                Author author = new Author()
+                {
+                    LastName = a.LastName,
+                    FirstName = a.FirstName
+                };
+
+                bool match = false;
+
+                foreach(Author aut in context.Authors)
+                {
+                    if (aut.Equals(author))
+                    {
+                        match = true;
+                    }
+                }
+
+                if(match == false)
+                {
+                    context.Authors.Add(author);
+                    context.SaveChanges();
+                }
+                else
+                {
+                    
+                }
+
+            }
             return View();
         }
     }
