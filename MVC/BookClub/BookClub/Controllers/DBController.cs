@@ -62,12 +62,11 @@ namespace BookClub.Controllers
                     Title = b.Title,
                     Description = b.Description,
                     Genre = b.Genre,
-                    Authors = b.Authors
-
+                    Authors = b.Authors,
+                    Reviews = b.Reviews
                 };
 
                 //add author validation
-                ViewBag.Test = b.Authors.Count();
                 context.Books.Add(book);
                 context.SaveChanges();
 
@@ -114,5 +113,36 @@ namespace BookClub.Controllers
             }
             return View();
         }
+
+        public ActionResult GiveReview()
+        {
+                return View();
+        }
+
+        [HttpPost]
+        public ActionResult GiveReview(int id, Review r)
+        {
+            using (BookClubEntities context = new BookClubEntities())
+            {
+                Review review = new Review()
+                {
+                    BookId = id,
+                    Username = r.Username,
+                    Rating = r.Rating,
+                };
+
+                context.Reviews.Add(review);
+                context.SaveChanges();
+
+                return View();
+            }
+        }
+
+
+
+
+
+
+
     }
 }
