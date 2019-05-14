@@ -16,8 +16,7 @@ namespace BookClub.Controllers
         }
         public ActionResult Register()
         {
-            User u = new User();
-            return View(u);
+            return View();
         }
         [HttpPost]
         public ActionResult Register(User u)

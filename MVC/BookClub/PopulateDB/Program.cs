@@ -18,7 +18,7 @@ namespace PopulateDB
                                            {
                                                LastName = author.Attribute("lastName")?.Value,
                                                FirstName = (author.Attribute("firstName")?.Value)
-                                           }).GroupBy(x => new { x.FirstName, x.LastName }).Select(x => x.First());
+                                           }).GroupBy(x => new { x.FirstName, x.LastName }).Select(x => x.First()).ToList();
             
             List<Book> books = new List<Book>();
             var bookInfo = from book in booksXml.Descendants("book")
@@ -66,7 +66,6 @@ namespace PopulateDB
                                           };
 
 
-
             using (BookClubEntities1 db = new BookClubEntities1())
             {
                 db.Database.Connection.Open();
@@ -80,6 +79,7 @@ namespace PopulateDB
                 foreach (Author a in authors)
                 {
                     db.Authors.Add(a);
+                    Console.WriteLine(a.Books.Count());
                 }
                 foreach (Book b in books)
                 {
