@@ -13,10 +13,10 @@ namespace PopulateDB
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BookClubEntities1 : DbContext
+    public partial class BookClubEntities2 : DbContext
     {
-        public BookClubEntities1()
-            : base("name=BookClubEntities1")
+        public BookClubEntities2()
+            : base("name=BookClubEntities2")
         {
         }
     

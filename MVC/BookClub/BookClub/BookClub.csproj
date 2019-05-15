@@ -184,6 +184,7 @@
     <Compile Include="Models\User.cs">
       <DependentUpon>BookClubDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\UserLogin.cs" />
     <Compile Include="PartialClasses.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -20,6 +20,7 @@ namespace PopulateDB
         public int Rating { get; set; }
         public string Content { get; set; }
     
+        public virtual Book Book { get; set; }
         public virtual User User { get; set; }
     }
 }

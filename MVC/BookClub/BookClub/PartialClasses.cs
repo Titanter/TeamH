@@ -29,8 +29,9 @@ namespace BookClub.Models
         }
     }
 
-
-    //add specifics?
+    
+    [Table("Author")]
+    [MetadataType(typeof(AuthorMetadata))]
     public partial class Author
     {
         internal sealed class AuthorMetadata
@@ -43,7 +44,9 @@ namespace BookClub.Models
         }
     }
 
-    //add specifics?
+
+    [Table("Book")]
+    [MetadataType(typeof(BookMetadata))]
     public partial class Book
     {
         internal sealed class BookMetadata

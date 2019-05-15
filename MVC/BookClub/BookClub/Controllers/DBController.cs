@@ -44,6 +44,9 @@ namespace BookClub.Controllers
                 IEnumerable<String> authors = (from author in context.Authors
                                          select author.FirstName + " " + author.LastName).ToList();
                 ViewBag.authors = authors;
+                IEnumerable<int> authorIds = (from author in context.Authors
+                                              select author.AuthorId).ToList();
+                ViewBag.authorIds = authorIds;
                 return View();
             }
         }
@@ -56,17 +59,23 @@ namespace BookClub.Controllers
                 IEnumerable<String> authors = (from author in context.Authors
                                                select author.FirstName + " " + author.LastName).ToList();
                 ViewBag.authors = authors;
-
+                IEnumerable<int> authorIds = (from author in context.Authors
+                                             select author.AuthorId).ToList();
+                ViewBag.authorIds = authorIds;
+                IEnumerable<String> ids = this.Request.Form["Authors"].Split(',');
+                List<Author> bookAuthors = (from author in context.Authors
+                                                 where ids.Contains(author.AuthorId.ToString())
+                                           select author).ToList();
                 Book book = new Book()
                 {
                     Title = b.Title,
                     Description = b.Description,
                     Genre = b.Genre,
-                    Authors = b.Authors,
-                    Reviews = b.Reviews
+                    Authors = bookAuthors
                 };
-
+                
                 //add author validation
+
                 context.Books.Add(book);
                 context.SaveChanges();
 

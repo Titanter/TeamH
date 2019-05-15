@@ -3,6 +3,17 @@
 @{
     ViewBag.Title = "AddBook";
 }
+@{ 
+    List<SelectListItem> dropDownItems = new List<SelectListItem>();
+    for(int i = 0; i  < ViewBag.authors.Count; i++)
+    {
+        dropDownItems.Add(new SelectListItem
+        {
+            Text = ((IEnumerable<String>) ViewBag.authors).ElementAt(i),
+            Value =((IEnumerable<int>) ViewBag.authorIds).ElementAt(i).ToString()
+        });
+    }
+}
 <h2>AddBook</h2>
 @using (Html.BeginForm())
 {
@@ -22,9 +33,9 @@
     <br />
     @Html.Label("Authors: ")
     <br />
-    @Html.DropDownListFor(model => model.Authors, new SelectList(ViewBag.authors), "Select author 1: ")
+    @Html.DropDownListFor(model => model.Authors, dropDownItems, "Select author 1: ")
     <br />
-    @Html.DropDownListFor(model => model.Authors, new SelectList(ViewBag.authors), "Select author 2: ")
+    @Html.DropDownListFor(model => model.Authors, dropDownItems, "Select author 2: ")
     <br />
     @Html.ValidationMessageFor(model => model, "", new { @class = "text-danger" })
     <br />

@@ -9,23 +9,40 @@ namespace BookClub.Controllers
 {
     public class AuthController : Controller
     {
+        public static bool loggedIn = false;
         // GET: Auth
         public ActionResult Login()
         {
             return View();
         }
+        [HttpPost]
+        public ActionResult Login(UserLogin u)
+        {
+            if (ModelState.IsValid)
+            {
+                using (BookClubEntities context = new BookClubEntities())
+                {
+                    bool valid = (from theuser in context.Users
+                                where theuser.UserName.Equals(u.UserName)
+                                && theuser.Password.Equals(u.Password)
+                                select theuser).Count() > 0;
+                    loggedIn = valid;
+                }
+            }
+            return View();
+        }
         public ActionResult Register()
         {
-            User u = new User();
-            return View(u);
+            return View();
         }
         [HttpPost]
         public ActionResult Register(User u)
         {
-            using (BookClubEntities context = new BookClubEntities())
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
+                using (BookClubEntities context = new BookClubEntities())
                 {
+
                     User user = new User()
                     {
                         UserName = u.UserName,
@@ -35,10 +52,8 @@ namespace BookClub.Controllers
                         Email = u.Email,
                         Country = u.Country
                     };
-                    ViewBag.Test = context.Users.Count();
                     context.Users.Add(user);
                     context.SaveChanges();
-                    ViewBag.Test2 = context.Users.Count();
                 }
             }
             return View();

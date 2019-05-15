@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using PopulateDB;
+
 namespace PopulateDB
 {
     class Program
@@ -18,7 +19,7 @@ namespace PopulateDB
                                            {
                                                LastName = author.Attribute("lastName")?.Value,
                                                FirstName = (author.Attribute("firstName")?.Value)
-                                           }).GroupBy(x => new { x.FirstName, x.LastName }).Select(x => x.First());
+                                           }).GroupBy(x => new { x.FirstName, x.LastName }).Select(x => x.First()).ToList();
             
             List<Book> books = new List<Book>();
             var bookInfo = from book in booksXml.Descendants("book")
@@ -28,7 +29,8 @@ namespace PopulateDB
                                Description = book.Element("description").Value,
                                Genre = book.Element("genre").Value,
                                LastName = book.Descendants("author").First().Attribute("lastName")?.Value,
-                               FirstName = book.Descendants("author").First().Attribute("firstName")?.Value
+                               FirstName = book.Descendants("author").First().Attribute("firstName")?.Value,
+                               BookId = Int32.Parse(book.Attribute("id").Value)
                            };
             
 
@@ -39,7 +41,8 @@ namespace PopulateDB
                 {
                     Title = b.Title,
                     Description = b.Description,
-                    Genre = b.Genre
+                    Genre = b.Genre,
+                    BookId = b.BookId
                 };
                 books.Add(book);
                 Author auth = (authors.Where(a => a.FirstName == b.FirstName && a.LastName == b.LastName)).First();
@@ -61,13 +64,12 @@ namespace PopulateDB
                                           select new Review()
                                           {
                                               Username = review.Parent.Attribute("userId").Value,
-                                              BookId = Int32.Parse(review.Attribute("bookId").Value),
+                                              Book = (from book in books where book.BookId == Int32.Parse(review.Attribute("bookId").Value) select book).FirstOrDefault(),
                                               Rating = Int32.Parse(review.Attribute("rating").Value),
+                                              
                                           };
-
-
-
-            using (BookClubEntities1 db = new BookClubEntities1())
+            
+            using (BookClubEntities2 db = new BookClubEntities2())
             {
                 db.Database.Connection.Open();
                 db.Database.ExecuteSqlCommand("DELETE FROM [Author]");
