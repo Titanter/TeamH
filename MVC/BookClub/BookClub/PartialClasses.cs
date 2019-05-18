@@ -60,5 +60,4 @@ namespace BookClub.Models
 
         }
     }
-
 }
