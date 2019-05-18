@@ -1,4 +1,5 @@
 ﻿@using BookClub.Models
+@using BookClub.Controllers
 @model Book
 @{
     ViewBag.Title = "BookInfo";
@@ -33,5 +34,7 @@
 </table>
 
 <br />
-
-@Html.ActionLink(("Leave a review"), "GiveReview", new { id = Model.BookId })
+@if (AuthController.loggedIn)
+{
+    @Html.ActionLink(("Leave a review"), "GiveReview", new { id = Model.BookId })
+}
