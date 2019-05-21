@@ -1,0 +1,40 @@
+﻿@using BookClub.Models
+@using BookClub.Controllers
+@model Book
+@{
+    ViewBag.Title = "BookInfo";
+}
+
+<h2>@Model.Title</h2>
+@foreach (Author a in Model.Authors)
+{
+    @Html.Label("Author: ")
+    @Html.ActionLink((a.FirstName + " " + a.LastName), "AuthorInfo", new { id = a.AuthorId })
+}
+<br />
+@Html.Label("Genre: ")
+@Model.Genre
+<br />
+@Html.Label("Description: ")
+@Model.Description
+
+<table class="table">
+    <tr>
+        <th>User</th>
+        <th>Rating</th>
+    </tr>
+    @foreach (Review r in Model.Reviews)
+    {
+        <tr>
+            <td width="20%">@r.Username</td>
+            <td>@r.Rating</td>
+        </tr>
+    }
+
+</table>
+
+<br />
+@if (AuthController.loggedIn)
+{
+    @Html.ActionLink(("Leave a review"), "GiveReview", new { id = Model.BookId })
+}

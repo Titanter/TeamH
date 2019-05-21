@@ -1,0 +1,21 @@
+﻿@using BookClub.Models
+@model IEnumerable<Book>
+@{
+    ViewBag.Title = "Index";
+}
+
+<table class="table">
+
+    @foreach (Book b in Model)
+    {
+        <tr>
+            @{
+                var reviews = (from review in b.Reviews select review.Rating).ToList();
+            }
+            <td> @Html.ActionLink(b.Title, "BookInfo", "DB", new { id = b.BookId }, null)</td>
+            <td>@(reviews.Count() > 0 ? Math.Round(reviews.Average(), 2) : 0)</td>
+        </tr>
+    }
+</table>
+
+

@@ -1,0 +1,45 @@
+﻿@using BookClub.Models
+@model Book
+@{
+    ViewBag.Title = "AddBook";
+}
+@{ 
+    List<SelectListItem> dropDownItems = new List<SelectListItem>();
+    for(int i = 0; i  < ViewBag.authors.Count; i++)
+    {
+        dropDownItems.Add(new SelectListItem
+        {
+            Text = ((IEnumerable<String>) ViewBag.authors).ElementAt(i),
+            Value =((IEnumerable<int>) ViewBag.authorIds).ElementAt(i).ToString()
+        });
+    }
+}
+<h2>AddBook</h2>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.Label("Title: ")
+    <br />
+    @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Description: ")
+    <br />
+    @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Genre: ")
+    <br />
+    @Html.EditorFor(model => model.Genre, new { htmlAttributes = new { @class = "form-control" } })
+    <br />
+    @Html.Label("Authors: ")
+    <br />
+    @Html.DropDownListFor(model => model.Authors, dropDownItems, "Select author 1: ")
+    <br />
+    @Html.DropDownListFor(model => model.Authors, dropDownItems, "Select author 2: ")
+    <br />
+    @Html.ValidationMessageFor(model => model, "", new { @class = "text-danger" })
+    <br />
+
+    <input type="submit" value="Register" />
+}
+

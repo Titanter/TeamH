@@ -1,0 +1,19 @@
+﻿@using BookClub.Models
+@model Author
+@{
+    ViewBag.Title = "AuthorInfo";
+}
+
+<h2>@Model.FirstName @Model.LastName</h2>
+<table class="table">
+    <tr>
+        <th>Title</th>
+    </tr>
+    @foreach(Book b in Model.Books)
+    {
+        <tr>
+            <td>@b.Title</td>
+        </tr>
+    }
+</table>
+

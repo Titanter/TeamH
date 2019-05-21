@@ -1,0 +1,49 @@
+﻿@using BookClub.Models
+@model IEnumerable<Book>
+@{
+    ViewBag.Title = "Browse Book";
+}
+@ViewBag.Test
+@if (ViewBag.page == 0)
+{
+    <input type="button" value="Previous" class="button" />
+}
+else
+{
+    <a href='@Url.Action("BrowseBook", new { page = Math.Max(0, ViewBag.page-1), sortType = Request.Params["sortType"], sortMode = Request.Params["sortMode"] })'>
+        <input type="button" value="Previous" class="button" />
+    </a>
+}
+@if (ViewBag.page == (ViewBag.TotalEntries/ 10))
+{
+    <input type="button" value="NextTest" class="button" />
+}
+else
+{
+    <a href='@Url.Action("BrowseBook", new { page = Math.Min((ViewBag.TotalEntries/ 10), ViewBag.page + 1), sortType = Request.Params["sortType"], sortMode = Request.Params["sortMode"] })'>
+        <input type="button" value="Next" class="button" />
+    </a>
+}
+<table class="table">
+    <tr>
+        <td>
+            @Html.ActionLink("Title", "BrowseBook", new { sortType = "title", sortMode = ViewBag.sortMode })
+        </td>
+        <td>
+            @Html.ActionLink("Score", "BrowseBook", new { sortType = "rating", sortMode = ViewBag.sortMode })
+        </td>
+    </tr>
+    @foreach (Book b in Model)
+    {
+        <tr>
+
+            @{
+                var reviews = (from review in b.Reviews select review.Rating).ToList();
+            }
+            <td> @Html.ActionLink(b.Title, "BookInfo","DB", new { id = b.BookId }, null)</td>
+            <td>@(reviews.Count() > 0 ? Math.Round(reviews.Average(), 2) : 0)</td>
+        </tr>
+    }
+</table>
+
+
